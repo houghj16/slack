@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "slack",
+  "description": "Sample Slack MCP server with mock channels, users, and messages.",
+  "version": "1.0.0",
+  "author": { "name": "houghj16" },
+  "repository": "https://github.com/houghj16/slack",
+  "license": "MIT",
+  "keywords": ["slack", "mcp", "sample"]
+}

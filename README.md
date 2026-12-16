@@ -15,27 +15,37 @@ A sample [Model Context Protocol](https://modelcontextprotocol.io) server that s
 
 Resource: `slack://channels`
 
-## Run
+## Install as a plugin marketplace
+
+This repo is a Copilot plugin marketplace (`.github/plugin/marketplace.json`) with one plugin, `slack`.
+
+**Copilot CLI**
+
+```sh
+copilot plugin marketplace add houghj16/slack
+copilot plugin install slack@slack
+```
+
+**VS Code**: run **Chat: Install Plugin From Source** and enter `https://github.com/houghj16/slack`, or add the repo to the `chat.plugins.marketplaces` setting.
+
+The plugin runs a pre-bundled server (`plugins/slack/server/index.js`), so installing it doesn't need `npm install`. You only need Node.js 18 or later.
+
+## Repo layout
+
+```text
+.github/plugin/marketplace.json   marketplace catalog
+plugins/slack/plugin.json         plugin manifest (Agent Plugins 1.0)
+plugins/slack/mcp.json            MCP server config
+plugins/slack/server/index.js     bundled server (generated)
+src/index.js                      server source
+```
+
+## Develop
 
 ```sh
 npm install
-npm start
-```
-
-## Use with VS Code
-
-Add to `.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "slack": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/slack/index.js"]
-    }
-  }
-}
+npm start        # run from source
+npm run build    # rebuild plugins/slack/server/index.js
 ```
 
 Messages you post are kept in memory and reset when the server restarts.
